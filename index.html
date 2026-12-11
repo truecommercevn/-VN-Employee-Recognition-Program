@@ -26,8 +26,10 @@
     --tag-col-c: #0d7a50;
     --tag-inn: #fff3e0;
     --tag-inn-c: #b45000;
-    --tag-cus: #cbd5e1;
-    --tag-cus-c: #1e293b;
+    --tag-cus: #fce4f6;
+    --tag-cus-c: #8b1a7e;
+    --tag-adp: #f0e7ff;
+    --tag-adp-c: #5b3a9e;
     --radius: 12px;
     --shadow: 0 2px 16px rgba(10,31,68,.08);
     --shadow-lg: 0 8px 32px rgba(10,31,68,.13);
@@ -143,6 +145,7 @@
   .tag-col { background: var(--tag-col); color: var(--tag-col-c); }
   .tag-inn { background: var(--tag-inn); color: var(--tag-inn-c); }
   .tag-cus { background: var(--tag-cus); color: var(--tag-cus-c); }
+  .tag-adp { background: var(--tag-adp); color: var(--tag-adp-c); }
   .mover-desc { font-size: .78rem; color: #4b5563; line-height: 1.55; }
 
   .values-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
@@ -186,7 +189,7 @@
   .prof-circle { width: 52px; height: 52px; border-radius: 50%; background: var(--navy); margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; box-shadow: 0 0 0 4px var(--blue-light); }
   .prof-circle svg { width: 26px; height: 26px; color: #fff; fill: none; stroke: currentColor; stroke-width: 1.6; }
   .prof-name { font-size: .9rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
-  .prof-desc { font-size: .78rem; color: var(--muted); line-height: 1.55; max-width: 280px; margin: 0 auto; padding: 0 8px; }
+  .prof-desc { font-size: .74rem; color: var(--muted); line-height: 1.5; max-width: 220px; margin: 0 auto; padding: 0 6px; }
 
   .av-1 { background: linear-gradient(135deg, #f5cba7, #e59866); }
   .av-2 { background: linear-gradient(135deg, #aed6f1, #5dade2); }
@@ -282,6 +285,10 @@
       <span class="val-chip">Relentless Innovation</span>
     </div>
     <div class="mover-grid" id="mover-grid"></div>
+    <div class="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+      <span id="mover-note"></span>
+    </div>
   </div>
 
   <!-- OUR VALUES -->
@@ -496,9 +503,11 @@ const RECOGNITION_DATA = {
     title: "Core Values' Proficiency Levels",
     description: "A shared understanding of proficiency to guide our growth and impact.",
     levels: [
-      { name: "Developing", description: "Demonstrates a basic understanding and emerging consistency in applying the value. Needs guidance to meet expectations." },
-      { name: "Performing", description: "Consistently embodies the value in day-to-day work. Acts independently and meets expectations." },
-      { name: "Leading",    description: "Champions the value across teams. Inspires others, leads by example, and contributes to culture-building and continuous improvement." }
+      { name: "1. Developing", description: "Demonstrates a basic understanding and emerging consistency in applying the value. Needs guidance to meet expectations." },
+      { name: "2. Building",   description: "Becoming more consistent with applying the value. Mix between needing guidance and acting independently to meet expectations." },
+      { name: "3. Performing", description: "Consistently embodies the value in day-to-day work. Acts independently and meets expectations." },
+      { name: "4. Exceeding",  description: "Consistently embodies the value in day-to-day work while occasionally inspiring others around the values." },
+      { name: "5. Leading",    description: "Champions the value across teams. Inspires others, leads by example, and contributes to culture-building and continuous improvement." }
     ]
   }
 
@@ -533,7 +542,7 @@ const ICONS = {
 // Order matches RECOGNITION_DATA.ourValues.list:
 // 0=Customer Drives Our Purpose, 1=Ownership+Impact, 2=Win Together, 3=Adapt+Empower, 4=Relentless Innovation
 const VALUE_ICONS = ['magnifyPerson', 'targetArrow', 'handsJoin', 'mindSpark', 'rocketLaunch'];
-const PROF_ICONS  = ['smile', 'star', 'star'];
+const PROF_ICONS  = ['smile', 'bolt', 'star', 'people', 'star'];
 
 // --- Hero ---
 document.getElementById('hero-pill').textContent        = RECOGNITION_DATA.hero.pill;
@@ -563,6 +572,7 @@ document.getElementById('talent-note').textContent  = RECOGNITION_DATA.topTalent
 // --- Top Mover ---
 document.getElementById('mover-title').textContent = RECOGNITION_DATA.topMover.title;
 document.getElementById('mover-desc').textContent  = RECOGNITION_DATA.topMover.description;
+document.getElementById('mover-note').textContent  = RECOGNITION_DATA.topMover.note;
 renderRewards('mover-rewards', RECOGNITION_DATA.topMover.rewards);
 
 // --- Our Values ---
@@ -588,9 +598,11 @@ document.getElementById('footer-text').innerHTML =
 document.getElementById('prof-title').textContent = RECOGNITION_DATA.proficiency.title;
 document.getElementById('prof-sub').textContent   = RECOGNITION_DATA.proficiency.description;
 document.getElementById('prof-track').innerHTML = RECOGNITION_DATA.proficiency.levels.map((lvl, i) => {
-  const style = i === 1 ? 'style="background: #1a4fae; box-shadow: 0 0 0 4px #d0e0f8;"' :
-                i === 2 ? 'style="background: var(--gold); box-shadow: 0 0 0 4px #fff3cc;"' : '';
-  const strokeColor = i === 2 ? 'stroke="#7a5200"' : '';
+  const style = i === 1 ? 'style="background: #12306b; box-shadow: 0 0 0 4px #d6e0f2;"' :
+                i === 2 ? 'style="background: #1a4fae; box-shadow: 0 0 0 4px #d0e0f8;"' :
+                i === 3 ? 'style="background: #00A7E1; box-shadow: 0 0 0 4px #cdeefa;"' :
+                i === 4 ? 'style="background: var(--gold); box-shadow: 0 0 0 4px #fff3cc;"' : '';
+  const strokeColor = i === 4 ? 'stroke="#7a5200"' : '';
   return `
     <div class="prof-level">
       <div class="prof-circle" ${style}>
