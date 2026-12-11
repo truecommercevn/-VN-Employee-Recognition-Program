@@ -321,6 +321,41 @@
   },
   "topMover": {
     "periods": {
+      "Nov 2026": [
+        {
+          "name": "Thien Nguyen",
+          "email": "Thien.Nguyen@truecommerce.com",
+          "role": "QA Engineer I",
+          "dept": "Quality Assurance",
+          "initials": "TN",
+          "color": "av-1",
+          "value": "",
+          "valueClass": "tag-own",
+          "desc": ""
+        },
+        {
+          "name": "Danh Nguyen",
+          "email": "Danh.Nguyen@truecommerce.com",
+          "role": "Integration Spec II",
+          "dept": "Services Integrations",
+          "initials": "DN",
+          "color": "av-2",
+          "value": "",
+          "valueClass": "tag-own",
+          "desc": ""
+        },
+        {
+          "name": "Eden Phung",
+          "email": "eden.phung@truecommerce.com",
+          "role": "Integration Support I",
+          "dept": "Integration Support",
+          "initials": "EP",
+          "color": "av-3",
+          "value": "",
+          "valueClass": "tag-own",
+          "desc": ""
+        }
+      ],
       "Oct 2026": [
         {
           "name": "Kevin Le",
