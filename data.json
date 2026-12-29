@@ -1,6 +1,48 @@
 {
   "topTalent": {
     "periods": {
+      "Q4 2026": [
+        {
+          "name": "Naava Ho",
+          "email": "naava.ho@truecommerce.com",
+          "role": "Implementation Conslt",
+          "dept": "Services Add On",
+          "initials": "NH",
+          "color": "av-1"
+        },
+        {
+          "name": "Vivian Nguyen",
+          "email": "vivian.nguyen@truecommerce.com",
+          "role": "Serv Desk Conslt II",
+          "dept": "Technical Support",
+          "initials": "VN",
+          "color": "av-2"
+        },
+        {
+          "name": "Nga Ho",
+          "email": "nga.ho@truecommerce.com",
+          "role": "Integration Spec II",
+          "dept": "Services Integrations",
+          "initials": "NH",
+          "color": "av-3"
+        },
+        {
+          "name": "Lam H Nguyen",
+          "email": "Lam.H.Nguyen@Truecommerce.com",
+          "role": "Prin Software Engineer",
+          "dept": "Product Development",
+          "initials": "LN",
+          "color": "av-4"
+        },
+        {
+          "name": "Long Khong",
+          "email": "Long.Khong@truecommerce.com",
+          "role": "Sr Software Engineer",
+          "dept": "Product Development",
+          "initials": "LK",
+          "color": "av-5"
+        }
+      ],
       "Q3 2026": [
         {
           "name": "Thaila Truong",
@@ -321,6 +363,41 @@
   },
   "topMover": {
     "periods": {
+      "Dec 2026": [
+        {
+          "name": "Vasy Vo",
+          "email": "Vasy.Vo@truecommerce.com",
+          "role": "Implementation Spec I",
+          "dept": "Services Add On",
+          "initials": "VV",
+          "color": "av-1",
+          "value": "",
+          "valueClass": "tag-own",
+          "desc": ""
+        },
+        {
+          "name": "Helios Truong",
+          "email": "Helios.Truong@truecommerce.com",
+          "role": "Integration Specialist II",
+          "dept": "Services Integrations",
+          "initials": "HT",
+          "color": "av-2",
+          "value": "",
+          "valueClass": "tag-own",
+          "desc": ""
+        },
+        {
+          "name": "Ha Truong",
+          "email": "Ha.Truong@truecommerce.com",
+          "role": "QA Engineer II",
+          "dept": "Quality Assurance",
+          "initials": "HT",
+          "color": "av-3",
+          "value": "",
+          "valueClass": "tag-own",
+          "desc": ""
+        }
+      ],
       "Nov 2026": [
         {
           "name": "Thien Nguyen",
